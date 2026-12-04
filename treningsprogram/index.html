@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Bevegelse sammen – treningsplan</title>
+  <style>
+    :root{color-scheme:light;--ink:#172a27;--muted:#60716c;--paper:#f6f5f0;--card:#fff;--line:#dde5de;--green:#285b4c;--sage:#dcebe1;--peach:#f6e5db;--yellow:#f6eed5;--shadow:0 12px 32px rgba(37,66,54,.06)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    button:focus-visible,input:focus-visible{outline:3px solid #d88a55;outline-offset:3px}
+    .wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+    header{padding:42px 0 25px}
+    .eyebrow{font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-family:Georgia,serif;font-size:clamp(2.5rem,7vw,4.4rem);line-height:1.04;letter-spacing:-.04em;margin:10px 0 12px;font-weight:500}
+    header p{max-width:660px;color:var(--muted);margin:0}
+    .header-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+    .pill,.tag{display:inline-flex;align-items:center;border-radius:999px;font-size:.75rem;font-weight:700}
+    .pill{padding:6px 11px;background:#e6eee7;color:var(--green)}
+    nav{position:sticky;top:0;z-index:2;background:rgba(246,245,240,.97);border-bottom:1px solid var(--line)}
+    .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+    .tab{white-space:nowrap;border:0;border-radius:10px;background:transparent;color:#536861;padding:10px 14px;font-weight:700;font-size:.86rem}
+    .tab[aria-selected="true"]{background:var(--ink);color:#fff}
+    main{padding:28px 0 60px}
+    .intro{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:20px}
+    h2{font-family:Georgia,serif;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.03em;font-weight:500;margin:5px 0 8px}
+    .intro p{color:var(--muted);margin:0;max-width:700px}
+    .progress{min-width:195px;background:white;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+    .progress strong{font-size:1.1rem}
+    .progress small{display:block;color:var(--muted)}
+    .bar{height:6px;background:#e7eee8;border-radius:20px;margin-top:9px;overflow:hidden}
+    .bar span{display:block;height:100%;background:#76a992;border-radius:20px;transition:width .2s}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .session-card{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:19px;padding:20px;min-height:180px;box-shadow:var(--shadow);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start}
+    .session-card:hover{border-color:#9bbbab;transform:translateY(-2px)}
+    .session-card h3{font-size:1.1rem;margin:14px 0 5px}
+    .session-card p{color:var(--muted);font-size:.86rem;margin:0 0 14px}
+    .session-card .go{margin-top:auto;color:var(--green);font-size:.84rem;font-weight:800}
+    .card-top{display:flex;justify-content:space-between;gap:8px;width:100%;align-items:center}
+    .tag{padding:5px 9px;background:var(--sage);color:#315b4c}
+    .tag.optional{background:var(--yellow);color:#74602d}
+    .tag.done{background:#e5eee7;color:#315b4c}
+    .notice{margin-top:22px;border-radius:18px;padding:19px 21px;background:var(--peach);color:#604b42;font-size:.9rem}
+    .notice strong{color:#49382f}
+    .notice p{margin:5px 0 0}
+    .notice ul{padding-left:20px;margin:8px 0 0}
+    .weekline{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 24px}
+    .weekline span{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:.78rem;color:#52665e}
+    .section-heading{display:flex;align-items:baseline;gap:10px;margin:30px 0 12px}
+    .section-heading h3{font-size:1.05rem;margin:0}
+    .section-heading span{color:var(--muted);font-size:.83rem}
+    .exercise-list{display:grid;gap:9px}
+    .exercise{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:start}
+    .exercise h4{margin:0 0 3px;font-size:.99rem}
+    .exercise p{margin:0;color:var(--muted);font-size:.85rem}
+    .dose{white-space:nowrap;background:#f0f5f0;border-radius:9px;padding:6px 9px;font-size:.79rem;font-weight:800;color:var(--green)}
+    .muscles{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+    .muscle{font-size:.7rem;line-height:1.2;color:#697a72;background:#f3f5f1;border-radius:5px;padding:4px 6px}
+    .detail-note{color:var(--muted);font-size:.88rem;margin:10px 0 0}
+    .complete{display:flex;gap:12px;align-items:center;background:var(--sage);border:1px solid #c7dfd0;border-radius:16px;padding:16px 18px;margin-top:26px;cursor:pointer}
+    .complete input{width:21px;height:21px;accent-color:var(--green);flex:none}
+    .complete strong,.complete small{display:block}
+    .complete small{color:#526a5c}
+    .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+    .reset{border:1px solid #cfdcd2;background:transparent;color:var(--green);border-radius:10px;padding:9px 13px;font-size:.82rem;font-weight:700}
+    .storage-status{font-size:.8rem;color:var(--muted);margin:0}
+    footer{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;padding:20px 0 30px}
+    @media(max-width:760px){header{padding-top:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{align-items:stretch;flex-direction:column}.progress{min-width:0}.session-card{min-height:160px}}
+    @media(max-width:480px){.grid{grid-template-columns:1fr}.session-card{min-height:0}.exercise{grid-template-columns:1fr auto;padding:14px}.dose{font-size:.72rem}.weekline{gap:6px}.wrap{width:calc(100% - 28px)}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="eyebrow">En fleksibel treningsplan</div>
+    <h1>Bevegelse<br>sammen<span style="color:#8caf9d">.</span></h1>
+    <p>Styrke, løping og litt ekstra for de små musklene. En fleksibel ukeplan der dagsformen bestemmer.</p>
+    <div class="header-meta"><span class="pill">3 styrkeøkter</span><span class="pill">1 rolig løpetur</span><span class="pill">2 valgfrie økter</span></div>
+  </header>
+  <nav aria-label="Treningsplan">
+    <div class="wrap tabs" role="tablist" aria-label="Velg oversikt eller økt" id="tabs"></div>
+  </nav>
+  <main class="wrap">
+    <div id="panel" role="tabpanel" tabindex="0"></div>
+  </main>
+  <footer><div class="wrap">En fleksibel treningsplan · Øvelsesveiledning og muskelgrupper er innebygd.</div></footer>
+  <script>
+    const sessions = [
+      {
+        id: "legs", tab: "Ben", day: "Mandag", name: "Ben og hofte", category: "Styrke A", time: "ca. 60–85 min", summary: "Knebøy, markløft og hip thrust, med litt ekstra hoftearbeid.",
+        sections: [
+          { title: "Oppvarming", subtitle: "2 rolige runder", exercises: [
+            ["Miniband sidegang","10 steg hver vei","Ha lett bøy i knærne og ta kontrollerte steg uten å svaie i overkroppen.","Hofte · sete"],
+            ["Glute bridge","12 repetisjoner","Press hoften opp fra gulvet og senk rolig ned.","Sete"],
+            ["Knebøy med kroppsvekt","8 repetisjoner","","Lår · sete"],
+            ["Bird dog","6 per side","Stå på alle fire. Strekk motsatt arm og ben uten å rotere overkroppen.","Core · rygg"]
+          ], note: "Ta i tillegg 1–2 lette oppvarmingssett før arbeidssettene i knebøy, markløft og hip thrust. Øk gradvis ved behov." },
+          { title: "Hoveddel", subtitle: "Store løft først · hoftearbeid til slutt", exercises: [
+            ["Knebøy","3 × 5–8","Velg stang, goblet eller safety-bar.","Lår · sete"],
+            ["Rumensk markløft","2–3 × 6–10","Senk kontrollert og skyv hoften bakover.","Bakside lår · sete"],
+            ["Hip thrust","3 × 8–12","Hold et kort øyeblikk på toppen.","Sete · bakside lår"],
+            ["Bulgarsk splittknebøy","2 × 8–10 per ben","Hold i et stativ ved behov for balanse.","Lår · sete"],
+            ["Stående tåhev","2–3 × 12–20","Gjerne ett ben om gangen.","Legger"],
+            ["Stående hofteabduksjon med strikk","2 × 12–15 per side","Fest strikken lavt og før benet kontrollert ut til siden uten å lene deg.","Hofte · sete"]
+          ], note: "Knebøy og markløft kommer før hip thrust mens bena er friske. Ta gjerne 1,5–3 minutters pause på de store løftene, og kortere pauser på småøvelsene." },
+          { title: "Strikkavslutning", subtitle: "2–3 runder · 30–45 sek pause", exercises: [
+            ["Miniband sidegang","12 steg hver vei","Hold spenning i strikken gjennom stegene.","Hofte · sete"],
+            ["Clamshell","15 per side","Ligg på siden med bøyde knær og føttene sammen. Åpne øverste kne uten å rulle bakover.","Hofte · sete"],
+            ["Frog pumps eller glute bridge","20 repetisjoner","For frog pumps: ha fotsålene mot hverandre og løft hoften kontrollert.","Sete"]
+          ], note: "Avslutningen er valgfri. Hofteabduksjon og strikkøvelsene treffer flere av de samme musklene – velg gjerne én eller to av dem når det er nok. Kort også ned hoveddelen etter dagsform." }
+        ]
+      },
+      {
+        id: "run", tab: "Rolig jogg", day: "Tirsdag", name: "Rolig jogg", category: "Løping", time: "30–50 min", summary: "En behagelig tur i pratetempo.",
+        sections: [{ title: "Turen", subtitle: "RPE ca. 4–6", exercises: [
+          ["Rolig jogg","30–50 min","Løp i et tempo der hun kan føre en samtale. Velg gjerne flatt underlag og kort ned eller gå ved behov.","Kondisjon"]
+        ], note: "Bruk pratetempo og dagsform fremfor å styre etter en bestemt puls." }]
+      },
+      {
+        id: "upper", tab: "Overkropp", day: "Torsdag", name: "Overkropp", category: "Styrke B", time: "ca. 60–80 min", summary: "Press, trekk og en skulderavslutning med strikk.",
+        sections: [
+          { title: "Oppvarming", subtitle: "2 rolige runder", exercises: [
+            ["Band pull-apart","15 repetisjoner","Hold strikken foran deg og trekk hendene fra hverandre med avslappede skuldre.","Øvre rygg"],
+            ["Utadrotasjon med strikk","12 per side","Hold albuen inntil kroppen og roter underarmen utover mot lett motstand.","Rotatorcuff"],
+            ["Lett face pull","15 repetisjoner","Trekk strikken mot ansiktet med albuene ut, uten å heve skuldrene.","Bakside skuldre · øvre rygg"],
+            ["Scapular push-up mot benk","8–10 repetisjoner","Hold armene strake og la skulderbladene bevege seg sammen og fra hverandre.","Skulderblad · serratus"]
+          ], note: "Ta i tillegg 1–2 lette oppvarmingssett før manualpress og nedtrekk eller roing." },
+          { title: "Hoveddel", subtitle: "Press samlet · deretter rygg", exercises: [
+            ["Benkpress med manualer","3 × 6–10","Bruk skråbenk dersom ryggleie blir ubehagelig.","Bryst · triceps"],
+            ["Skulderpress med manualer","2–3 × 8–10","Juster benken til sittende, eller stå oppreist. Velg en vekt som passer etter benkpress.","Skuldre · triceps"],
+            ["Nedtrekk","3 × 8–12","Varier mellom nøytralt og vanlig grep.","Brede ryggmuskel · armer"],
+            ["Sittende eller stående roing","3 × 8–12","Bytt gjerne variant fra uke til uke.","Øvre rygg · brede ryggmuskel · armer"],
+            ["Enarms kabelroing","2 × 10–12 per side","Hold overkroppen stabil mens armen trekker.","Rygg · core"],
+            ["Face pull","2 × 15–20","Trekk mot ansiktet med god kontroll på skuldrene.","Bakside skuldre · øvre rygg"],
+            ["Sidehev","2–3 × 12–20","Lett belastning og kontrollert bevegelse.","Skuldre"]
+          ], note: "Pressøvelsene bruker samme benk. Ryggøvelsene er samlet etterpå for å bygge lokal muskeltrøtthet. Ta god pause mellom settene; det kan være naturlig å bruke litt lavere vekt på skulderpress etter benkpress." },
+          { title: "Skulderavslutning", subtitle: "2 runder · korte pauser", exercises: [
+            ["Sidehev med strikk","15–20 repetisjoner","Løft armene ut til siden med lett strikk.","Skuldre"],
+            ["Band pull-apart","20 repetisjoner","Trekk strikken fra hverandre foran kroppen.","Øvre rygg"],
+            ["Utadrotasjon med strikk","12–15 per side","Hold albuen inntil kroppen.","Rotatorcuff"],
+            ["Tricepspress med strikk","15–20 repetisjoner","Fest strikken høyt og strekk albuene nedover.","Triceps"]
+          ], note: "Avslutningen er valgfri. Sidehev og pull-apart overlapper med hoveddelen – velg gjerne bare én eller to favoritter hvis skuldrene allerede er slitne." }
+        ]
+      },
+      {
+        id: "interval", tab: "Valgfri jogg", day: "Fredag", name: "Valgfri jogg", category: "Løping", time: "ca. 25–45 min", optional: true, summary: "Velg en rolig tur eller kontrollerte drag.",
+        sections: [
+          { title: "Alternativ 1 · Kontrollerte drag", subtitle: "Ikke maks", exercises: [
+            ["Oppvarming","10 min","Rolig jogg eller rask gange.","Kondisjon"],
+            ["Intervaller","5–6 × 3 min","Kontrollert tempo, omtrent RPE 6–7. Ta 90 sekunder rolig jogg eller gange mellom dragene.","Kondisjon"],
+            ["Nedjogg","5–10 min","Rolig jogg eller gange.",""]
+          ], note: "Hun skal kunne si korte setninger. Velg rolig tur hvis kroppen ikke er klar for drag." },
+          { title: "Alternativ 2 · Rolig tur", subtitle: "Et like godt valg", exercises: [
+            ["Rolig jogg eller rask gange","25–45 min","Hold et tempo som føles behagelig, og tilpass lengden til dagsformen.","Kondisjon"]
+          ]}
+        ]
+      },
+      {
+        id: "full", tab: "Helkropp + core", day: "Lørdag", name: "Helkropp og core", category: "Styrke C", time: "ca. 55–75 min", summary: "Utfall, helkroppsstyrke og stabilitet.",
+        sections: [
+          { title: "Oppvarming", subtitle: "2 rolige runder", exercises: [
+            ["Cat-cow eller bekkenbevegelse","6–8 repetisjoner","Stå på alle fire og beveg ryggen rolig innenfor et komfortabelt utslag.","Rygg"],
+            ["Pallof press","8 per side","Stå sidelengs til en strikk og press hendene rett frem uten å rotere kroppen.","Core"],
+            ["Bakoverutfall uten vekter","6 per ben","Ta et rolig steg bakover og reis deg opp igjen.","Lår · sete"],
+            ["Lett strikkroing","12 repetisjoner","Trekk albuene bakover med rolige skuldre.","Rygg"],
+            ["Kettlebell-markløft","8 repetisjoner","Bruk lett vekt og øv på hoftebevegelsen.","Bakside lår · sete"]
+          ], note: "Ta i tillegg 1–2 lette oppvarmingssett før markløft og de andre hovedøvelsene ved behov." },
+          { title: "Hoveddel", subtitle: "Store løft først · deretter overkropp og bæring", exercises: [
+            ["Kettlebell- eller trap-bar-markløft","3 × 6–8","Moderat belastning med god teknikk.","Bakside lår · sete"],
+            ["Bakoverutfall","3 × 8 per ben","Bruk manualer eller kroppsvekt.","Lår · sete"],
+            ["Step-up","2 × 8–10 per ben","Trå opp på en stabil kasse eller benk og senk kontrollert ned.","Lår · sete"],
+            ["Enarms stående roing","3 × 8–12 per side","Hold overkroppen stabil uten å rotere.","Rygg · core"],
+            ["Skrå armheving eller skrå manualpress","3 × 8–12","Tilpass vinkelen etter dagsform.","Bryst · triceps"],
+            ["Suitcase carry","3 × 20–40 m per side","Bær en manual i én hånd og gå oppreist uten å lene deg til siden.","Core · grep"]
+          ], note: "Markløft tas først mens grepet og beina er friske. Utfall og step-up treffer mye av det samme; reduser sett eller velg én av dem hvis det blir for mye." },
+          { title: "Core-sirkel", subtitle: "2–3 rolige runder", exercises: [
+            ["Pallof press","10 per side","Press strikken rett frem og motstå rotasjonen.","Core"],
+            ["Bird dog","6–8 per side","Strekk motsatt arm og ben fra alle fire uten å rotere.","Core · rygg"],
+            ["Sideplanke","20–30 sek per side","Hold kroppen stabil. Sett knærne i gulvet for en lettere variant.","Side mage · hofte"],
+            ["Glute bridge march","8 per side","Hold hoften løftet og løft annenhver fot litt fra gulvet uten å vippe.","Sete · core"],
+            ["Bekkenbunn og pust","5 rolige pust","Pust inn og slapp av i mage og bekkenbunn. Pust ut med en lett aktivering, og slipp helt opp igjen.","Bekkenbunn"]
+          ], note: "Gjør færre runder eller velg enklere varianter ved behov. Det skal ikke gjøre vondt eller gi trykkfølelse nedover." }
+        ]
+      },
+      {
+        id: "band", tab: "Valgfri strikk", day: "Søndag", name: "Strikk og mobilitet", category: "Bonusøkt", time: "15–20 min", optional: true, summary: "En kort og lett runde hjemme.",
+        sections: [{ title: "Strikksirkel", subtitle: "2–3 runder · lett bonusøkt", exercises: [
+          ["Miniband-knebøy","15 repetisjoner","Ha strikken over knærne og gjør rolige knebøy.","Lår · sete"],
+          ["Miniband sidegang","12 steg hver vei","Ta kontrollerte steg med lett bøy i knærne.","Hofte · sete"],
+          ["Stående hofteabduksjon","15 per side","Før benet ut til siden mot lett strikkmotstand.","Hofte · sete"],
+          ["Strikkroing","15 repetisjoner","Trekk albuene bakover og hold skuldrene rolige.","Rygg"],
+          ["Face pull","15 repetisjoner","Trekk strikken mot ansiktet med kontroll.","Bakside skuldre · øvre rygg"],
+          ["Pallof press","10 per side","Press strikken frem uten å rotere overkroppen.","Core"],
+          ["Sidehev","15–20 repetisjoner","Løft armene kontrollert ut til siden med lett strikk eller manualer.","Skuldre"]
+        ], note: "Dette er en lett bonusøkt, med hofteøvelsene samlet først og deretter overkropp. Hopp over den hvis hun heller trenger hvile." }]
+      }
+    ];
+
+    const storageKey = "bevegelse-sammen-v1";
+    const tabs = document.getElementById("tabs");
+    const panel = document.getElementById("panel");
+    let active = "overview";
+    let completed = {};
+    let storageAvailable = true;
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Ugyldig lagret fremgang");
+        completed = Object.fromEntries(sessions.map(session => [session.id, parsed[session.id] === true]));
+      }
+      localStorage.setItem(storageKey, JSON.stringify(completed));
+    } catch (error) {
+      storageAvailable = false;
+      console.error("Kunne ikke lese eller lagre fremgang:", error);
+    }
+
+    function save() {
+      if (!storageAvailable) return;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(completed));
+      } catch (error) {
+        storageAvailable = false;
+        console.error("Kunne ikke lagre fremgang:", error);
+      }
+    }
+    function statusText() {
+      return storageAvailable ? "Avkryssingene lagres i denne nettleseren på denne enheten." : "Fremgangen kan ikke lagres i nettleseren. Avkryssingene forsvinner når siden lukkes eller lastes på nytt.";
+    }
+    function renderTabs() {
+      const items = [{ id: "overview", tab: "Oversikt" }, ...sessions];
+      tabs.innerHTML = items.map(item => `<button type="button" class="tab" role="tab" id="tab-${item.id}" aria-controls="panel" aria-selected="${active === item.id}" tabindex="${active === item.id ? 0 : -1}" data-tab="${item.id}">${item.tab}</button>`).join("");
+      panel.setAttribute("aria-labelledby", `tab-${active}`);
+    }
+    function overview() {
+      const fixed = sessions.filter(session => !session.optional);
+      const count = fixed.filter(session => completed[session.id]).length;
+      return `<div class="intro"><div><div class="eyebrow">Din uke, ditt tempo</div><h2>Øktene på et blikk</h2><p>Fire faste økter og to valgfrie. Dagene er forslag – flytt dem etter behov, og la det gjerne være minst én dag mellom ben og helkropp.</p></div>
+        <div class="progress"><strong>${count} av ${fixed.length}</strong><small>faste økter krysset av</small><div class="bar" aria-hidden="true"><span style="width:${count / fixed.length * 100}%"></span></div></div></div>
+        <div class="weekline" aria-label="Foreslått ukeplan"><span>Man · Ben</span><span>Tir · Jogg</span><span>Ons · Fri</span><span>Tor · Overkropp</span><span>Fre · Valgfri jogg</span><span>Lør · Helkropp</span><span>Søn · Valgfri strikk</span></div>
+        <div class="grid">${sessions.map(session => `<button type="button" class="session-card" data-open="${session.id}"><span class="card-top"><span class="tag ${session.optional ? "optional" : ""}">${session.day} · ${session.optional ? "Valgfri" : session.category}</span>${completed[session.id] ? '<span class="tag done">Fullført ✓</span>' : ""}</span><h3>${session.name}</h3><p>${session.time} · ${session.summary}</p><span class="go">Se økten →</span></button>`).join("")}</div>
+        <div class="notice"><strong>Tren etter dagsformen</strong><p>Tilpass belastning og varighet etter hvordan kroppen føles. Ta gjerne kontakt med helsepersonell dersom du er usikker på hva som passer for deg.</p><ul><li>Hold igjen 2–3 gode repetisjoner på tunge løft. Pust gjennom bevegelsen, og unngå maksløft.</li><li>Kort ned eller hvil ved utmattelse eller ubehag. Bonusøktene er helt valgfrie.</li><li>Stopp og søk medisinsk hjelp ved brystsmerter, besvimelse eller andre alvorlige symptomer. Ring 113 ved akutt fare.</li></ul></div>
+        <div class="actions"><button type="button" class="reset" id="reset">Nullstill avkryssinger</button><p class="storage-status" role="status">${statusText()}</p></div>`;
+    }
+    function details(session) {
+      return `<div class="intro"><div><div class="eyebrow">${session.category} · ${session.day}${session.optional ? " · Valgfri" : ""}</div><h2>${session.name}</h2><p>${session.time} · ${session.summary}</p></div></div>
+        ${session.sections.map(section => `<section><div class="section-heading"><h3>${section.title}</h3><span>${section.subtitle}</span></div><div class="exercise-list">${section.exercises.map(exercise => `<article class="exercise"><div><h4>${exercise[0]}</h4>${exercise[2] ? `<p>${exercise[2]}</p>` : ""}${exercise[3] ? `<div class="muscles">${exercise[3].split(" · ").map(muscle => `<span class="muscle">${muscle}</span>`).join("")}</div>` : ""}</div><span class="dose">${exercise[1]}</span></article>`).join("")}</div>${section.note ? `<p class="detail-note">${section.note}</p>` : ""}</section>`).join("")}
+        <div class="notice"><strong>Tilpass underveis</strong><p>Stopp eller juster en øvelse ved smerte, lekkasje, tyngdefølelse nedover eller tydelig utbuling langs magens midtlinje. Be helsepersonell eller fysioterapeut om råd hvis det vedvarer. Små strikkøvelser kan gi syre, men skal ikke gjøre vondt.</p></div>
+        <label class="complete"><input type="checkbox" id="complete" ${completed[session.id] ? "checked" : ""}><span><strong>Økten er gjennomført</strong><small>Kryss av når det passer – også en kortere økt teller.</small></span></label>
+        <div class="actions"><p class="storage-status" role="status">${statusText()}</p></div>`;
+    }
+    function render() {
+      renderTabs();
+      panel.innerHTML = active === "overview" ? overview() : details(sessions.find(session => session.id === active));
+    }
+    function open(id, focusTab = false) {
+      active = id;
+      render();
+      if (focusTab) document.getElementById(`tab-${id}`).focus();
+    }
+    tabs.addEventListener("click", event => {
+      const tab = event.target.closest("[data-tab]");
+      if (tab) open(tab.dataset.tab, true);
+    });
+    tabs.addEventListener("keydown", event => {
+      const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
+      if (!keys.includes(event.key)) return;
+      event.preventDefault();
+      const ids = ["overview", ...sessions.map(session => session.id)];
+      const index = ids.indexOf(active);
+      const next = event.key === "Home" ? 0 : event.key === "End" ? ids.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + ids.length) % ids.length;
+      open(ids[next], true);
+    });
+    panel.addEventListener("click", event => {
+      const card = event.target.closest("[data-open]");
+      if (card) {
+        open(card.dataset.open, true);
+        document.getElementById(`tab-${active}`).scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+      if (event.target.id === "reset" && confirm("Nullstille alle avkryssingene?")) {
+        completed = {};
+        save();
+        render();
+        document.getElementById("reset").focus();
+      }
+    });
+    panel.addEventListener("change", event => {
+      if (event.target.id === "complete") {
+        completed[active] = event.target.checked;
+        save();
+        panel.querySelector(".storage-status").textContent = statusText();
+      }
+    });
+    render();
+  </script>
+</body>
+</html>
