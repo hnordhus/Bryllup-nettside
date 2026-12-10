@@ -27,6 +27,8 @@ Nettverks- og valideringsfeil vises eksplisitt; tidligere viste data beholdes.
 Forskjøvede økter viser både planlagt og faktisk dato. Økten vises bare én
 gang i plangjennomføringen; dager der økten er koblet til en annen planplass
 vises separat og telles ikke som tapte.
+Eksporten viser planen 30 dager frem, inkludert datofestede skiturer som
+erstatter ordinære økter. Fremtidige økter er forslag, ikke gjennomført trening.
 
 Den lokale appen er beholdt på `http://127.0.0.1:8766`. Start den med
 `Start Ferd.cmd` i statistikkverkstedet. Lenken fra Trening-fanen fungerer kun

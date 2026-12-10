@@ -26,6 +26,15 @@ test('future sessions, optional and rest days do not create a deficit',() => {
   const c = comparison(data,'2026-11-05');
   assert.equal(c.planned,30); assert.equal(c.actual,15);
 });
+test('dated ski sessions remain planned, including optional sessions',() => {
+  const data = fixture();
+  data.plan.push({date:'2026-12-05',sport:'ski',kind:'ski',title:'Klassisk og staking',
+    detail:'Rolig skitur',minutes:65,status:'planned',optional:true,sessionId:null});
+  const validated = validate(data);
+  assert.equal(validated.plan.at(-1).sport,'ski');
+  assert.equal(validated.plan.at(-1).optional,true);
+  assert.equal(comparison(validated,'2026-11-05').planned,30);
+});
 test('old exports stop at the last snapshot date',() => {
   const c = comparison(fixture(),'2026-12-01');
   assert.equal(c.end,'2026-11-05'); assert.equal(c.planned,55);
