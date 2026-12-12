@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Priskalkulator – Chommie</title>
+<meta name="theme-color" content="#173e32" />
+<meta name="description" content="Fra innkjøpspris i utlandet til hyllepris i Norge, for butikk, kjede og nettbutikk." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #F4EDE0;
+    --cream-warm: #EFE5D2;
+    --terracotta: #B5562D;
+    --olive: #3D4D33;
+    --rust: #7A2E1A;
+    --pink: #C9817A;
+    --charcoal: #1F1B17;
+    --muted: #6B6258;
+    --border: rgba(31,27,23,0.12);
+    --good: #3D6B35;
+    --bad: #A3301B;
+    --font-display: 'Fraunces', Palatino, Georgia, serif;
+    --font-body: 'Manrope', -apple-system, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); background: var(--cream); color: var(--charcoal); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 40px 28px 64px; }
+  .internal { background: var(--rust); color: #fff; font-size: 12px; letter-spacing: 0.06em; padding: 8px 14px; margin-bottom: 28px; }
+  header { margin-bottom: 28px; padding-bottom: 20px; border-bottom: 0.5px solid var(--border); }
+  .eyebrow { font-family: var(--font-display); font-style: italic; font-size: 13px; color: var(--olive); letter-spacing: 0.18em; }
+  h1 { font-family: var(--font-display); font-size: 40px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin: 8px 0 10px; }
+  h1 em { color: var(--terracotta); font-weight: 300; }
+  .lede { font-size: 14px; color: var(--muted); max-width: 820px; }
+  h2 { font-family: var(--font-display); font-size: 22px; font-weight: 400; margin-bottom: 4px; }
+  h3 { font-family: var(--font-display); font-size: 17px; font-weight: 500; margin: 18px 0 8px; }
+  .sub { font-family: var(--font-display); font-style: italic; font-size: 13px; color: var(--muted); display: block; margin-bottom: 18px; }
+
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 22px; }
+  .tab { padding: 10px 16px; background: transparent; border: 0.5px solid var(--border); font-family: var(--font-body); font-size: 13px; cursor: pointer; color: var(--muted); }
+  .tab:hover { color: var(--charcoal); border-color: var(--olive); }
+  .tab.active { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+  .grid { display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: #fff; border: 0.5px solid var(--border); padding: 22px 24px; margin-bottom: 24px; }
+  .panel.warm { background: var(--cream-warm); }
+
+  .group-title { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive); font-weight: 600; margin: 20px 0 10px; padding-top: 14px; border-top: 0.5px solid var(--border); }
+  .group-title:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+  .field { margin-bottom: 14px; }
+  .field-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .field label { font-size: 13px; font-weight: 500; }
+  .field input[type="number"], .field select, .field input[type="text"] { width: 96px; padding: 4px 6px; font-family: var(--font-body); font-size: 13px; border: 0.5px solid rgba(31,27,23,0.3); background: var(--cream); text-align: right; }
+  .field select { width: 100%; text-align: left; margin-top: 2px; }
+  .hint { font-size: 11px; color: var(--muted); font-style: italic; font-family: var(--font-display); }
+  input[type="range"] { width: 100%; -webkit-appearance: none; appearance: none; height: 2px; background: rgba(31,27,23,0.15); outline: none; cursor: pointer; margin: 6px 0 2px; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: var(--olive); border-radius: 50%; border: 3px solid var(--cream); box-shadow: 0 0 0 1px var(--olive); }
+  input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; background: var(--olive); border-radius: 50%; border: 3px solid var(--cream); box-shadow: 0 0 0 1px var(--olive); }
+  .check { display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 500; }
+
+  .badge { display: inline-block; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 6px; border-radius: 2px; font-weight: 600; white-space: nowrap; }
+  .b-ok { background: rgba(61,107,53,0.15); color: var(--good); }
+  .b-ant { background: rgba(181,86,45,0.15); color: var(--terracotta); }
+  .b-ukj { background: rgba(163,48,27,0.15); color: var(--bad); }
+  .b-sjekk { background: rgba(31,27,23,0.1); color: var(--charcoal); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 0.5px solid var(--border); vertical-align: top; }
+  th { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.total td { font-weight: 600; border-top: 1px solid var(--charcoal); }
+  .neg { color: var(--bad); font-weight: 600; }
+  .pos { color: var(--good); font-weight: 600; }
+  .small { font-size: 12px; color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--cream); border: 0.5px solid var(--border); padding: 14px 16px; }
+  .card h4 { font-family: var(--font-display); font-weight: 500; font-size: 15px; margin-bottom: 2px; }
+  .card .big { font-family: var(--font-display); font-size: 28px; line-height: 1.1; margin: 6px 0 2px; }
+  .card .row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; border-bottom: 0.5px dotted var(--border); }
+  .card .row:last-child { border-bottom: 0; }
+  .card .row span:last-child { font-variant-numeric: tabular-nums; }
+
+  .bar { display: flex; height: 26px; border: 0.5px solid var(--border); overflow: hidden; margin: 10px 0 6px; }
+  .bar > div { min-width: 0; overflow: hidden; white-space: nowrap; color: #fff; font-size: 10px; display: flex; align-items: center; justify-content: center; }
+  .s-fob { background: var(--terracotta); } .s-log { background: var(--rust); } .s-hen { background: var(--olive); } .s-ret { background: #8A7E6B; } .s-vat { background: var(--charcoal); } .s-loss { background: repeating-linear-gradient(45deg, var(--bad), var(--bad) 4px, #c86a5a 4px, #c86a5a 8px); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: var(--muted); }
+  .legend i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; vertical-align: middle; }
+
+  .verdict { margin-top: 12px; padding: 12px 14px; background: var(--cream); border-left: 3px solid var(--olive); font-size: 13px; }
+  .verdict.warn { border-left-color: var(--terracotta); }
+  .verdict.bad { border-left-color: var(--bad); }
+
+  button.btn { font-family: var(--font-body); font-size: 12px; padding: 6px 12px; border: 0.5px solid var(--charcoal); background: var(--charcoal); color: var(--cream); cursor: pointer; }
+  button.btn.ghost { background: transparent; color: var(--charcoal); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .refs ul { font-size: 13px; padding-left: 18px; }
+  .refs li { margin-bottom: 4px; }
+  .footer-note { margin-top: 36px; padding-top: 18px; border-top: 0.5px solid var(--border); font-family: var(--font-display); font-style: italic; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="small" style="margin-bottom:18px"><a href="/apper/">← Apper</a></p>
+
+<header>
+  <span class="eyebrow">— priskalkulator · import av krydder</span>
+  <h1>Hva sitter vi igjen med <em>per enhet?</em></h1>
+  <p class="lede">Fra FOB-pris hos leverandøren til norsk hyllepris, for spesialbutikk, kjede og egen nettbutikk side om side. Legg inn FOB-prisen selv. Alt du skriver inn lagres bare i denne nettleseren. Merkene viser hva som er <span class="badge b-ant">antatt</span> eller <span class="badge b-ukj">ukjent</span>.</p>
+</header>
+
+<div class="tabs" id="productTabs"></div>
+
+<div class="grid">
+
+  <!-- ============ INPUTS ============ -->
+  <div>
+    <div class="panel">
+      <h2>Antagelser</h2>
+      <span class="sub" id="productNote"></span>
+
+      <div class="group-title">Innkjøp fra The Mix</div>
+      <div class="field">
+        <div class="field-head"><label for="fobCustom">FOB-pris (ZAR per enhet)</label><input type="number" id="fobCustom" step="1" min="0" value="" placeholder="R" /></div>
+        <input type="range" data-for="fobCustom" min="0" max="400" step="1" value="0" />
+        <div class="hint">Prisen fra leverandøren, ekskl. MVA. Huskes per produkt i denne nettleseren.</div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="disc">Rabatt fra leverandør (%)</label><input type="number" id="disc" step="0.5" min="0" max="50" value="0" /></div>
+        <input type="range" data-for="disc" min="0" max="20" step="0.5" value="0" />
+        <div class="hint">Eventuell rabatt på FOB-prisen.</div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="fx">Valutakurs (NOK per ZAR)</label><input type="number" id="fx" step="0.001" min="0.3" max="1" value="0.568" /></div>
+        <input type="range" data-for="fx" min="0.45" max="0.70" step="0.001" value="0.568" />
+        <div class="hint">Norges Bank 7.12.2026: 0,568. Svinger, sjekk før bestilling.</div>
+      </div>
+
+      <div class="group-title">Frakt, toll og håndtering (per enhet)</div>
+      <div class="field">
+        <div class="field-head"><label for="freight">Frakt til Norge (kr)</label><input type="number" id="freight" step="0.5" min="0" value="8" /></div>
+        <input type="range" data-for="freight" min="0" max="100" step="0.5" value="8" />
+        <div class="hint">Ingen frakttilbud ennå. <span class="badge b-ant">antatt</span> Se bagasje-hjelperen nederst.</div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="toll">Toll (% av tollverdi)</label><input type="number" id="toll" step="0.5" min="0" value="0" /></div>
+        <div class="hint">0 % forutsetter EFTA-SACU-preferanse med opprinnelsesbevis. Sjekk satsen hos Tolletaten. <span class="badge b-sjekk">må avklares</span></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="handling">Import / fortolling (kr)</label><input type="number" id="handling" step="0.5" min="0" value="5" /></div>
+        <div class="hint">Speditør, deklarasjon. <span class="badge b-ant">antatt</span></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="box">Pappeske per enhet (kr)</label><input type="number" id="box" step="0.5" min="0" value="0" /></div>
+        <div class="hint">Konsept, ikke priset. Norsk leverandør, flatpakket. <span class="badge b-ukj">ukjent</span></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="outbound">Levering til butikk (kr)</label><input type="number" id="outbound" step="0.5" min="0" value="5" /></div>
+        <div class="hint">Gjelder bare butikk og kjede. <span class="badge b-ant">antatt</span></div>
+      </div>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="mvaReg" checked /> Selskapet er MVA-registrert</label>
+        <div class="hint">Uten registrering: import-MVA (15 %) blir en kostnad, og du legger ikke MVA på salget. Sjekk med regnskapsfører. <span class="badge b-sjekk">må avklares</span></div>
+      </div>
+
+      <div class="group-title">Hyllepris og mål</div>
+      <div class="field">
+        <div class="field-head"><label for="shelf">Hyllepris / nettpris inkl. MVA (kr)</label><input type="number" id="shelf" step="1" min="1" value="199" /></div>
+        <input type="range" data-for="shelf" min="49" max="799" step="1" value="199" />
+        <div class="hint">Samme pris i nettbutikk og butikk, så du ikke underbyr butikkene senere.</div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="target">Din mål-margin (% av din salgspris eks. MVA)</label><input type="number" id="target" step="1" min="0" max="80" value="10" /></div>
+        <div class="hint">«Helst ikke gå i minus» = 0 %. Brukes til å regne mål-hyllepris og maks FOB.</div>
+      </div>
+
+      <div class="group-title">Spesialbutikk</div>
+      <div class="field">
+        <div class="field-head"><label for="fSpec">Butikkens faktor (×)</label><input type="number" id="fSpec" step="0.05" min="1" value="2.5" /></div>
+        <input type="range" data-for="fSpec" min="1.3" max="3.5" step="0.05" value="2.5" />
+        <div class="hint">Butikkens innkjøpspris eks. MVA × faktor = hyllepris eks. MVA. 2–2,5 er nevnt av en spesialbutikk. <span class="badge b-ant">antatt</span></div>
+      </div>
+
+      <div class="group-title">Kjede</div>
+      <div class="field">
+        <div class="field-head"><label for="fChain">Kjedens faktor (×)</label><input type="number" id="fChain" step="0.05" min="1" value="1.8" /></div>
+        <input type="range" data-for="fChain" min="1.2" max="3.0" step="0.05" value="1.8" />
+        <div class="hint">Ukjent, ren illustrasjon. <span class="badge b-ukj">ukjent</span></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="chainExtra">Grossist/listing/kampanje (% av din pris)</label><input type="number" id="chainExtra" step="1" min="0" max="60" value="0" /></div>
+        <div class="hint">NorgesGruppen går normalt via ASKO. Ekstra kostnader er ukjente. <span class="badge b-ukj">ukjent</span></div>
+      </div>
+
+      <div class="group-title">Egen nettbutikk</div>
+      <div class="field">
+        <div class="field-head"><label for="webUnits">Enheter per ordre</label><input type="number" id="webUnits" step="1" min="1" value="2" /></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="webShipCost">Frakt du betaler per ordre (kr)</label><input type="number" id="webShipCost" step="1" min="0" value="99" /></div>
+        <div class="hint">Ingen avtale med Posten/Helthjem ennå. <span class="badge b-ant">antatt</span></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="webShipCharge">Frakt kunden betaler, inkl. MVA (kr)</label><input type="number" id="webShipCharge" step="1" min="0" value="99" /></div>
+        <div class="hint">Sett 0 for gratis frakt.</div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="webFee">Betalingsgebyr (% av ordre)</label><input type="number" id="webFee" step="0.1" min="0" value="3" /></div>
+        <div class="hint">Vipps/kort. <span class="badge b-ant">antatt</span></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="webPack">Emballasje per ordre (kr)</label><input type="number" id="webPack" step="1" min="0" value="10" /></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="webMkt">Markedsføring per ordre (kr)</label><input type="number" id="webMkt" step="1" min="0" value="0" /></div>
+        <div class="hint">Annonser, rabattkoder. Ofte den største kostnaden i nettbutikk.</div>
+      </div>
+
+      <div class="group-title">Volum</div>
+      <div class="field">
+        <div class="field-head"><label for="volume">Antall enheter solgt</label><input type="number" id="volume" step="10" min="0" value="300" /></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="fixed">Faste kostnader (kr)</label><input type="number" id="fixed" step="500" min="0" value="0" /></div>
+        <div class="hint">Nettside, Shopify, etiketter, prøver, reise. Dekkes av bidraget.</div>
+      </div>
+      <div class="actions"><button class="btn ghost" id="resetBtn">Tilbakestill produktets standardverdier</button></div>
+    </div>
+  </div>
+
+  <!-- ============ RESULTS ============ -->
+  <div>
+    <div class="panel warm">
+      <h2>Kostnadskjede per enhet</h2>
+      <span class="sub">Fra FOB i Sør-Afrika til varen står hos deg / i butikk</span>
+      <table id="chainTable"></table>
+    </div>
+
+    <div class="panel">
+      <h2>Kanalene side om side</h2>
+      <span class="sub" id="channelSub"></span>
+      <div class="cards" id="cards"></div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Hvor går hylleprisen?</h2>
+      <span class="sub">Fordeling av forbrukerprisen inkl. MVA, per kanal</span>
+      <div id="bars"></div>
+      <div class="legend">
+        <span><i class="s-fob"></i>FOB-pris The Mix</span>
+        <span><i class="s-log"></i>Frakt, toll, import, eske, levering</span>
+        <span><i class="s-hen"></i>Ditt bidrag</span>
+        <span><i class="s-ret"></i>Butikk/kjede, eller nettbutikk-kostnader</span>
+        <span><i class="s-vat"></i>MVA</span>
+        <span><i class="s-loss"></i>Tap</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Prismatrise</h2>
+      <span class="sub">Ditt bidrag per enhet ved ulike hyllepriser, med antagelsene til venstre</span>
+      <table id="matrix"></table>
+    </div>
+
+    <div class="panel">
+      <h2>Pris per 100 g mot hylla</h2>
+      <span class="sub">Mot priser sett i norske delikatessebutikker. Butikkene ser ut til å prise per pakning, ikke per gram.</span>
+      <table id="per100"></table>
+    </div>
+
+    <div class="panel warm">
+      <h2>Bagasje-hjelper</h2>
+      <span class="sub">Regner om ekstra bagasje til frakt per enhet. Toll, MVA og Mattilsynet gjelder fortsatt.</span>
+      <div class="field"><div class="field-head"><label for="bagCost">Pris per ekstra kolli (kr)</label><input type="number" id="bagCost" step="50" min="0" value="1000" /></div><div class="hint">Avhenger av flyselskap. <span class="badge b-ant">antatt</span></div></div>
+      <div class="field"><div class="field-head"><label for="bagKg">Maks vekt per kolli (kg)</label><input type="number" id="bagKg" step="1" min="1" value="23" /></div></div>
+      <div class="field"><div class="field-head"><label for="unitGross">Bruttovekt per enhet (g)</label><input type="number" id="unitGross" step="5" min="1" value="215" /></div><div class="hint">Nettovekt + pose/eske. <span class="badge b-ant">antatt</span></div></div>
+      <table id="bagTable"></table>
+      <div class="actions"><button class="btn" id="useBag">Bruk som frakt per enhet</button></div>
+    </div>
+
+    <div class="panel">
+      <h2>Lagrede scenarier</h2>
+      <span class="sub">Lagres lokalt i nettleseren på denne maskinen</span>
+      <div class="actions">
+        <input type="text" id="scenName" placeholder="Navn på scenario" style="width:240px;padding:6px 8px;border:0.5px solid rgba(31,27,23,0.3);background:var(--cream);font-family:var(--font-body);font-size:13px;text-align:left" />
+        <button class="btn" id="saveBtn">Lagre nåværende</button>
+        <button class="btn ghost" id="csvBtn">Last ned CSV</button>
+      </div>
+      <div style="overflow-x:auto;margin-top:12px"><table id="scenTable"></table></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel refs">
+  <h2>Om tallene</h2>
+  <ul>
+    <li>Frakt, import, levering, eske og nettbutikk-kostnader er anslag. Bytt dem ut når du har tilbud.</li>
+    <li>Butikkens og kjedens faktor er anslag. Spør hver butikk.</li>
+    <li>Toll forutsetter preferanse etter EFTA-SACU-avtalen. Sjekk med Tolletaten.</li>
+    <li>Ikke skatte- eller regnskapsråd. MVA og avgifter avklares med regnskapsfører.</li>
+  </ul>
+</div>
+
+<div class="footer-note">chommie · priskalkulator · alt du skriver inn lagres bare lokalt i nettleseren din</div>
+
+</div>
+
+<script>
+  const VAT = 0.15;
+  const PRODUCTS = {
+    chilli250: { label: 'Chilli 250 ml', grams: 190, gramsNote: 'ca. 190 g', freight: 8, gross: 215, shelf: 199 },
+    pink250:   { label: 'Pink 250 ml', grams: 160, gramsNote: 'ca. 160 g', freight: 8, gross: 185, shelf: 199 },
+    orig250:   { label: 'Original 250 ml', grams: 235, gramsNote: 'anslag ca. 235 g', freight: 9, gross: 260, shelf: 199 },
+    orig650:   { label: 'Original 650 ml', grams: 610, gramsNote: '610 g', freight: 15, gross: 640, shelf: 299 },
+    grinder:   { label: 'Kvern', grams: 145, gramsNote: '145 g', freight: 25, gross: 450, shelf: 349 },
+  };
+  const FOB_KEY = p => 'mixcalc-fob-' + p;
+  const NUM_IDS = ['fobCustom','disc','fx','freight','toll','handling','box','outbound','shelf','target','fSpec','fChain','chainExtra','webUnits','webShipCost','webShipCharge','webFee','webPack','webMkt','volume','fixed','bagCost','bagKg','unitGross'];
+  const $ = id => document.getElementById(id);
+  const v = id => { const x = parseFloat($(id).value); return isNaN(x) ? 0 : x; };
+  const kr = (n, d = 0) => (isFinite(n) ? n.toLocaleString('nb-NO', { minimumFractionDigits: d, maximumFractionDigits: d }) : '–') + ' kr';
+  const R = n => isFinite(n) ? 'R' + Math.round(n).toLocaleString('nb-NO') : '–';
+  const pct = n => isFinite(n) ? (n * 100).toLocaleString('nb-NO', { maximumFractionDigits: 1 }) + ' %' : '–';
+  const sign = n => `<span class="${n < 0 ? 'neg' : 'pos'}">${kr(n, 1)}</span>`;
+  let product = 'chilli250';
+
+  // tabs
+  $('productTabs').innerHTML = Object.entries(PRODUCTS).map(([k, p]) => `<button class="tab${k === product ? ' active' : ''}" data-p="${k}">${p.label}</button>`).join('');
+  document.querySelectorAll('#productTabs .tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('#productTabs .tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active'); product = t.dataset.p; applyProductDefaults(); calc();
+  }));
+
+  function applyProductDefaults() {
+    const p = PRODUCTS[product];
+    $('freight').value = p.freight; $('shelf').value = p.shelf; $('unitGross').value = p.gross;
+    let saved = ''; try { saved = localStorage.getItem(FOB_KEY(product)) || ''; } catch (e) {}
+    $('fobCustom').value = saved;
+    syncRanges();
+  }
+
+  // range <-> number sync
+  document.querySelectorAll('input[type="range"][data-for]').forEach(r => {
+    r.addEventListener('input', () => { $(r.dataset.for).value = r.value; calc(); });
+  });
+  function syncRanges() { document.querySelectorAll('input[type="range"][data-for]').forEach(r => { r.value = $(r.dataset.for).value; }); }
+  NUM_IDS.forEach(id => $(id).addEventListener('input', () => { syncRanges(); calc(); }));
+  ['mvaReg'].forEach(id => $(id).addEventListener('change', calc));
+  $('fobCustom').addEventListener('input', () => { try { localStorage.setItem(FOB_KEY(product), $('fobCustom').value); } catch (e) {} });
+
+  function model(overrideShelf) {
+    const p = PRODUCTS[product];
+    const basis = 'custom';
+    const fobBaseZ = v('fobCustom');
+    const fobZ = fobBaseZ * (1 - v('disc') / 100);
+    const fx = v('fx');
+    const fobN = fobZ * fx;
+    const t = v('toll') / 100;
+    const reg = $('mvaReg').checked;
+    const iv = reg ? 0 : VAT;                 // import VAT becomes a cost if not VAT-registered
+    const vo = reg ? VAT : 0;                 // output VAT on own sales
+    const freight = v('freight'), handling = v('handling'), box = v('box'), outbound = v('outbound');
+    const cv = fobN + freight;
+    const tollAmt = cv * t;
+    const ivAmt = (cv + tollAmt) * iv;
+    const landed = cv + tollAmt + ivAmt + handling + box;
+    const toStore = landed + outbound;
+    const a = (1 + t) * (1 + iv);
+    const bWeb = freight * a + handling + box;
+    const bStore = bWeb + outbound;
+    const shelf = overrideShelf ?? v('shelf');
+    const m = v('target') / 100;
+
+    const retail = (f, c) => {
+      const W = shelf / (f * (1 + VAT));
+      const net = W * (1 - c);
+      const contrib = net - toStore;
+      return {
+        W, contrib, margin: contrib / W,
+        be: toStore / (1 - c) * f * (1 + VAT),
+        tgt: (1 - c - m) > 0 ? toStore / (1 - c - m) * f * (1 + VAT) : NaN,
+        maxFobZ: ((W * (1 - c - m) - bStore) / a) / fx,
+        maxFobZ0: ((W * (1 - c) - bStore) / a) / fx,
+        retailerShare: shelf / (1 + VAT) - W + W * c,
+      };
+    };
+    const spec = retail(v('fSpec'), 0);
+    const chain = retail(v('fChain'), v('chainExtra') / 100);
+
+    const n = Math.max(1, v('webUnits')), fee = v('webFee') / 100;
+    const sc = v('webShipCharge'), sCost = v('webShipCost'), pack = v('webPack'), mkt = v('webMkt');
+    const K = (sc / (1 + vo) - fee * sc - sCost - pack - mkt) / n;
+    const unitRev = shelf / (1 + vo);
+    const webContrib = shelf * (1 / (1 + vo) - fee) + K - landed;
+    const web = {
+      W: unitRev, contrib: webContrib, margin: webContrib / unitRev,
+      be: (landed - K) / (1 / (1 + vo) - fee),
+      tgt: (1 / (1 + vo) - fee - m / (1 + vo)) > 0 ? (landed - K) / (1 / (1 + vo) - fee - m / (1 + vo)) : NaN,
+      maxFobZ: ((shelf * (1 / (1 + vo) - fee - m / (1 + vo)) + K - bWeb) / a) / fx,
+      perOrder: webContrib * n,
+      overhead: -K + fee * shelf,
+    };
+    return { p, basis, fobBaseZ, fobZ, fx, fobN, freight, tollAmt, ivAmt, handling, box, outbound, landed, toStore, shelf, spec, chain, web, vo, reg };
+  }
+
+  function calc() {
+    const M = model();
+    const p = M.p;
+    $('productNote').textContent = `${p.label} · vekt ${p.gramsNote}`;
+
+    // cost chain
+    const rows = [
+      ['FOB-pris', R(M.fobBaseZ), 'fra leverandør'],
+      ['Etter rabatt', R(M.fobZ), v('disc') + ' %'],
+      ['FOB i NOK', kr(M.fobN, 1), 'kurs ' + M.fx.toFixed(3)],
+      ['+ frakt til Norge', kr(M.freight, 1), ''],
+      ['+ toll', kr(M.tollAmt, 1), v('toll') + ' %'],
+      ['+ import-MVA som kostnad', kr(M.ivAmt, 1), M.reg ? 'fradragsberettiget når MVA-registrert' : 'ikke MVA-registrert'],
+      ['+ import/fortolling', kr(M.handling, 1), ''],
+      ['+ pappeske', kr(M.box, 1), ''],
+    ];
+    $('chainTable').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="small">${r[2]}</td></tr>`).join('')
+      + `<tr class="total"><td>Landet kost (nettbutikk)</td><td class="num">${kr(M.landed, 1)}</td><td class="small">${kr(M.landed / p.grams * 100, 1)} per 100 g</td></tr>`
+      + `<tr><td>+ levering til butikk</td><td class="num">${kr(M.outbound, 1)}</td><td></td></tr>`
+      + `<tr class="total"><td>Kost levert butikk</td><td class="num">${kr(M.toStore, 1)}</td><td></td></tr>`;
+
+    // channel cards
+    $('channelSub').textContent = `Hyllepris ${kr(M.shelf)} inkl. MVA · mål-margin ${v('target')} %`;
+    const card = (title, sub, c, extraRows) => `
+      <div class="card">
+        <h4>${title}</h4><div class="small">${sub}</div>
+        <div class="big ${c.contrib < 0 ? 'neg' : 'pos'}">${kr(c.contrib, 1)}</div>
+        <div class="small" style="margin-bottom:6px">ditt bidrag per enhet · ${pct(c.margin)}</div>
+        ${extraRows}
+        <div class="row"><span>Går i null ved hyllepris</span><span>${kr(c.be)}</span></div>
+        <div class="row"><span>Hyllepris for ${v('target')} % margin</span><span>${kr(c.tgt)}</span></div>
+        <div class="row"><span>Maks FOB for ${v('target')} % ved ${kr(M.shelf)}</span><span>${R(c.maxFobZ)}</span></div>
+        <div class="row"><span>Bidrag × ${v('volume')} enheter − faste</span><span>${kr(c.contrib * v('volume') - v('fixed'))}</span></div>
+        <div class="row"><span>Enheter for å dekke faste kostnader</span><span>${v('fixed') > 0 ? (c.contrib > 0 ? Math.ceil(v('fixed') / c.contrib).toLocaleString('nb-NO') : 'aldri') : '–'}</span></div>
+      </div>`;
+    $('cards').innerHTML =
+      card('Spesialbutikk', `faktor ${v('fSpec')}× · butikkens bruttomargin ${pct(1 - 1 / v('fSpec'))}`, M.spec,
+        `<div class="row"><span>Din pris til butikk eks. MVA</span><span>${kr(M.spec.W, 1)}</span></div>`) +
+      card('Kjede', `faktor ${v('fChain')}× + ${v('chainExtra')} % ekstra · ukjent`, M.chain,
+        `<div class="row"><span>Din pris til kjede eks. MVA</span><span>${kr(M.chain.W, 1)}</span></div>`) +
+      card('Egen nettbutikk', `${v('webUnits')} stk/ordre · frakt ${kr(v('webShipCharge'))} til kunde`, M.web,
+        `<div class="row"><span>Din inntekt eks. MVA per enhet</span><span>${kr(M.web.W, 1)}</span></div><div class="row"><span>Bidrag per ordre</span><span>${kr(M.web.perOrder, 1)}</span></div>`);
+
+    const best = Math.max(M.spec.contrib, M.chain.contrib, M.web.contrib);
+    const vd = $('verdict');
+    if (!(v('fobCustom') > 0)) { vd.className = 'verdict warn'; vd.innerHTML = '<b>Legg inn FOB-prisen fra leverandøren øverst til venstre.</b> Til da regnes innkjøpet som 0.'; }
+    else if (M.spec.contrib >= 0) { vd.className = 'verdict'; vd.innerHTML = `<b>Går rundt også i spesialbutikk ved ${kr(M.shelf)}.</b> Buffer per enhet: ${kr(M.spec.contrib, 1)}. Sjekk at hylleprisen faktisk er realistisk mot hylla.`; }
+    else if (best >= 0) { vd.className = 'verdict warn'; vd.innerHTML = `<b>Taper ${kr(-M.spec.contrib, 1)} per enhet i spesialbutikk</b> ved ${kr(M.shelf)}. Spesialbutikk krever hyllepris ${kr(M.spec.be)} eller FOB på maks ${R(M.spec.maxFobZ0)} for å gå i null. Nettbutikk går rundt.`; }
+    else { vd.className = 'verdict bad'; vd.innerHTML = `<b>Går i minus i alle kanaler ved ${kr(M.shelf)}.</b> Høyere pris eller lavere FOB trengs.`; }
+
+    // bars
+    const bar = (label, segs, contrib) => {
+      const total = segs.reduce((s, x) => s + Math.max(0, x.v), 0) + Math.max(0, -contrib);
+      const html = segs.filter(x => x.v > 0).map(x => `<div class="${x.c}" style="width:${x.v / total * 100}%" title="${x.n}: ${kr(x.v, 1)}">${x.v / total > 0.08 ? Math.round(x.v) : ''}</div>`).join('')
+        + (contrib < 0 ? `<div class="s-loss" style="width:${-contrib / total * 100}%" title="Tap: ${kr(-contrib, 1)}">${-contrib / total > 0.08 ? '−' + Math.round(-contrib) : ''}</div>` : '');
+      return `<div class="small" style="margin-top:8px"><b>${label}</b> ${contrib < 0 ? '· <span class="neg">kostnadene overstiger prisen, stripet felt er tapet</span>' : ''}</div><div class="bar">${html}</div>`;
+    };
+    const logRetail = M.toStore - M.fobN;
+    const vatAmt = M.shelf - M.shelf / (1 + VAT);
+    const webVat = M.shelf - M.shelf / (1 + M.vo);
+    $('bars').innerHTML =
+      bar('Spesialbutikk', [{ c: 's-fob', v: M.fobN, n: 'FOB' }, { c: 's-log', v: logRetail, n: 'Logistikk' }, { c: 's-hen', v: Math.max(0, M.spec.contrib), n: 'Deg' }, { c: 's-ret', v: M.spec.retailerShare, n: 'Butikk' }, { c: 's-vat', v: vatAmt, n: 'MVA' }], M.spec.contrib) +
+      bar('Kjede', [{ c: 's-fob', v: M.fobN, n: 'FOB' }, { c: 's-log', v: logRetail, n: 'Logistikk' }, { c: 's-hen', v: Math.max(0, M.chain.contrib), n: 'Deg' }, { c: 's-ret', v: M.chain.retailerShare, n: 'Kjede' }, { c: 's-vat', v: vatAmt, n: 'MVA' }], M.chain.contrib) +
+      bar('Egen nettbutikk', [{ c: 's-fob', v: M.fobN, n: 'FOB' }, { c: 's-log', v: M.landed - M.fobN, n: 'Logistikk' }, { c: 's-hen', v: Math.max(0, M.web.contrib), n: 'Deg' }, { c: 's-ret', v: M.web.overhead, n: 'Frakt, gebyr, emballasje, markedsføring' }, { c: 's-vat', v: webVat, n: 'MVA' }], M.web.contrib);
+
+    // matrix
+    const base = PRODUCTS[product].shelf;
+    const prices = [...new Set([Math.round(base * 0.5), Math.round(base * 0.6), Math.round(base * 0.75), Math.round(base * 0.9), base, Math.round(base * 1.15), Math.round(base * 1.3), Math.round(base * 1.5), M.shelf])].sort((x, y) => x - y);
+    $('matrix').innerHTML = `<tr><th class="num">Hyllepris</th><th class="num">kr/100 g</th><th class="num">Spesialbutikk</th><th class="num">Kjede</th><th class="num">Nettbutikk</th></tr>` +
+      prices.map(pr => { const X = model(pr); return `<tr${pr === M.shelf ? ' style="background:var(--cream)"' : ''}><td class="num">${kr(pr)}</td><td class="num">${kr(pr / p.grams * 100)}</td><td class="num">${sign(X.spec.contrib)}</td><td class="num">${sign(X.chain.contrib)}</td><td class="num">${sign(X.web.contrib)}</td></tr>`; }).join('');
+
+    // per 100 g
+    const comps = [
+      ['The Mix ' + p.label + ' ved valgt pris', M.shelf, p.grams, true],
+      ['Krydderpose 50 g', 99, 50], ['Krydderpose 70 g', 99, 70], ['Krydderpose 90 g', 99, 90],
+      ['Glasskrukke 90 g', 119, 90], ['Glasskrukke 20 g', 119, 20],
+      ['Krydderboks 150 g', 175, 150], ['Krydderboks 150 g', 189, 150],
+    ];
+    $('per100').innerHTML = `<tr><th>Produkt</th><th class="num">Pris</th><th class="num">Vekt</th><th class="num">kr/100 g</th></tr>` +
+      comps.sort((x, y) => x[1] / x[2] - y[1] / y[2]).map(c => `<tr${c[3] ? ' style="background:var(--cream);font-weight:600"' : ''}><td>${c[0]}</td><td class="num">${kr(c[1])}</td><td class="num">${c[2]} g</td><td class="num">${kr(c[1] / c[2] * 100)}</td></tr>`).join('');
+
+    // luggage
+    const perBag = Math.floor(v('bagKg') * 1000 / Math.max(1, v('unitGross')));
+    const perUnit = perBag > 0 ? v('bagCost') / perBag : NaN;
+    $('bagTable').innerHTML = `<tr><td>Enheter per kolli</td><td class="num">${perBag}</td></tr><tr><td>Frakt per enhet</td><td class="num">${kr(perUnit, 1)}</td></tr><tr><td>Varekost FOB per kolli</td><td class="num">${kr(perBag * M.fobN)}</td></tr>`;
+    $('useBag').onclick = () => { if (isFinite(perUnit)) { $('freight').value = perUnit.toFixed(1); syncRanges(); calc(); } };
+
+    window.__last = M;
+  }
+
+  // scenarios
+  const KEY = 'mixcalc-scenarios';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+  const store = s => localStorage.setItem(KEY, JSON.stringify(s));
+  function snapshot(name) {
+    const M = window.__last; const inputs = {};
+    NUM_IDS.forEach(id => inputs[id] = $(id).value);
+    inputs.mvaReg = $('mvaReg').checked;
+    return { name: name || `Scenario ${new Date().toLocaleString('nb-NO')}`, saved: new Date().toISOString(), product, inputs,
+      out: { fobZ: M.fobZ, landed: M.landed, shelf: M.shelf, spec: M.spec.contrib, chain: M.chain.contrib, web: M.web.contrib, beSpec: M.spec.be } };
+  }
+  function renderScen() {
+    const s = load();
+    if (!s.length) { $('scenTable').innerHTML = '<tr><td class="small">Ingen lagrede scenarier ennå.</td></tr>'; return; }
+    $('scenTable').innerHTML = `<tr><th>Navn</th><th>Produkt</th><th class="num">FOB</th><th class="num">Kurs</th><th class="num">Landet</th><th class="num">Hyllepris</th><th class="num">Spesial</th><th class="num">Kjede</th><th class="num">Nett</th><th class="num">Null i spesial</th><th></th></tr>` +
+      s.map((x, i) => `<tr><td>${x.name}<div class="small">${new Date(x.saved).toLocaleDateString('nb-NO')}</div></td><td>${PRODUCTS[x.product]?.label || x.product}</td><td class="num">${R(x.out.fobZ)}</td><td class="num">${x.inputs.fx}</td><td class="num">${kr(x.out.landed, 1)}</td><td class="num">${kr(x.out.shelf)}</td><td class="num">${sign(x.out.spec)}</td><td class="num">${sign(x.out.chain)}</td><td class="num">${sign(x.out.web)}</td><td class="num">${kr(x.out.beSpec)}</td><td class="num"><button class="btn ghost" data-load="${i}">Åpne</button> <button class="btn ghost" data-del="${i}">Slett</button></td></tr>`).join('');
+    document.querySelectorAll('[data-load]').forEach(b => b.onclick = () => {
+      const x = load()[+b.dataset.load]; product = x.product;
+      document.querySelectorAll('#productTabs .tab').forEach(t => t.classList.toggle('active', t.dataset.p === product));
+      NUM_IDS.forEach(id => { if (x.inputs[id] !== undefined) $(id).value = x.inputs[id]; });
+      $('mvaReg').checked = x.inputs.mvaReg; syncRanges(); calc();
+    });
+    document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const s2 = load(); s2.splice(+b.dataset.del, 1); store(s2); renderScen(); });
+  }
+  $('saveBtn').onclick = () => { const s = load(); s.push(snapshot($('scenName').value.trim())); store(s); $('scenName').value = ''; renderScen(); };
+  $('csvBtn').onclick = () => {
+    const s = load(); if (!s.length) return;
+    const head = ['navn','lagret','produkt', ...NUM_IDS, 'mvaReg','fobZ_etter_rabatt','landet_kost','hyllepris','bidrag_spesial','bidrag_kjede','bidrag_nett','null_spesial'];
+    const lines = s.map(x => [x.name, x.saved, x.product, ...NUM_IDS.map(id => x.inputs[id]), x.inputs.mvaReg, ...['fobZ','landed','shelf','spec','chain','web','beSpec'].map(k => (+x.out[k]).toFixed(2))].map(c => `"${String(c).replace(/"/g, '""')}"`).join(';'));
+    const blob = new Blob(['\ufeff' + [head.join(';'), ...lines].join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'priskalkulator-scenarier.csv'; a.click();
+  };
+  $('resetBtn').onclick = () => { applyProductDefaults(); calc(); };
+
+  applyProductDefaults();
+  calc();
+  renderScen();
+</script>
+</body>
+</html>
